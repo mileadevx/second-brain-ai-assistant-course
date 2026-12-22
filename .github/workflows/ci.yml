@@ -7,7 +7,7 @@ on:
     
 jobs:
   lint-format-offline:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: apps/second-brain-offline
@@ -39,7 +39,7 @@ jobs:
         run: uv run ruff check .
 
   lint-format-online:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: apps/second-brain-online
