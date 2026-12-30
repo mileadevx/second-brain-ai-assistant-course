@@ -7,7 +7,7 @@ on:
     
 jobs:
   lint-format-offline:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: apps/second-brain-offline
@@ -39,7 +39,7 @@ jobs:
         run: uv run ruff check .
 
   lint-format-online:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: apps/second-brain-online
